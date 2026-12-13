@@ -1,4 +1,4 @@
 window.__CAMPUS_CONFIG__ = {
-  apiBase: 'https://a11bd8be388a9d.app.lhr.life'
+  apiBase: 'https://5bdd2fd24cd3d1.app.lhr.life'
 }
 
