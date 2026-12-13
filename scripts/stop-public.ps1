@@ -1,7 +1,7 @@
 $root = Split-Path -Parent $PSScriptRoot
 $runtimeDir = Join-Path $root '.runtime'
 
-foreach ($name in @('ssh', 'cloudflared', 'backend')) {
+foreach ($name in @('watchdog', 'ssh', 'cloudflared', 'backend')) {
     $pidFile = Join-Path $runtimeDir "$name.pid"
     if (Test-Path $pidFile) {
         $processId = (Get-Content -Raw $pidFile).Trim()

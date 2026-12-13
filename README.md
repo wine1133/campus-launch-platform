@@ -4,11 +4,12 @@
 
 ## 在线地址
 
-- 完整应用（前端 + 后端）：https://9883eeee28602e.app.lhr.life
+- 固定公网入口（前端 + 后端 API）：https://wine1133.github.io/campus-launch-platform/
+- 当前直连地址：由 `.runtime/public-url.txt` 自动维护
 - GitHub 仓库：https://github.com/wine1133/campus-launch-platform
 - GitHub Pages 前端入口：https://wine1133.github.io/campus-launch-platform/
 
-> 公网预览依赖当前电脑保持开机、网络可用，并由 `scripts/start-public.ps1` 维持 Spring Boot 与 Cloudflare Tunnel 进程。
+> 公网预览依赖当前电脑保持开机、网络可用。GitHub Pages 是固定入口，`scripts/watch-public.ps1` 会在隧道断开时自动重连，并把新的 API 地址写回 GitHub Pages。
 
 ## 为什么不是普通后台模板
 
@@ -150,17 +151,20 @@ java -jar target\campus-launch-1.0.0.jar
 
 ## 公网预览
 
+后台守护模式：
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\start-public.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\watch-public.ps1
 ```
 
-脚本会：
+守护脚本会：
 
-1. 检查 8080 端口
-2. 后台启动 Spring Boot Jar
-3. 等待 `/api/health` 返回正常
-4. 后台启动 localhost.run SSH 隧道
-5. 把公网地址写入 `.runtime/public-url.txt`
+1. 检查 8080 端口并启动 Spring Boot Jar
+2. 等待 `/api/health` 返回正常
+3. 后台启动 localhost.run SSH 隧道
+4. 把当前公网地址写入 `.runtime/public-url.txt`
+5. 隧道断开时自动重连
+6. 隧道地址变化时自动更新并推送 GitHub Pages 的 `config.js`
 
 停止预览：
 
@@ -168,7 +172,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start-public.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\stop-public.ps1
 ```
 
-注意：localhost.run 地址是临时的。进程持续运行时可访问；电脑关机、休眠、断网或进程退出后，地址会失效。若需要稳定长期地址，应配置带账号的 Cloudflare Named Tunnel 或正式云服务器。
+注意：免费隧道不是生产 SLA。电脑关机、休眠或断网时后端无法访问；恢复后会由守护进程自动重连。若需要真正 24×7 的稳定服务，应使用正式云服务器、带账号的 Cloudflare Named Tunnel，或部署到 Railway/Render/Fly.io 等平台。
 
 ## 主要接口
 
