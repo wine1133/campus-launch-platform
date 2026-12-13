@@ -5,8 +5,8 @@
 ## 在线地址
 
 - 完整应用（前端 + 后端）：https://9883eeee28602e.app.lhr.life
-- GitHub 仓库：等待创建
-- GitHub Pages 静态入口：等待创建
+- GitHub 仓库：https://github.com/wine1133/campus-launch-platform
+- GitHub Pages 前端入口：https://wine1133.github.io/campus-launch-platform/
 
 > 公网预览依赖当前电脑保持开机、网络可用，并由 `scripts/start-public.ps1` 维持 Spring Boot 与 Cloudflare Tunnel 进程。
 
