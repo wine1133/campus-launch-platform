@@ -1,0 +1,37 @@
+# Build output
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Runtime
+.runtime/
+backend/data/uploads/*
+!backend/data/uploads/demo-fixture-data.txt
+!backend/data/uploads/demo-certification.txt
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.log
+
+# GitHub Pages staging
+.gh-pages/
+
+# Source requirements and extracted inspection artifacts
+_doc_extract.json
+_doc_media/
+*.docx
+
+# Unused Vite starter files
+frontend/README.md
+frontend/src/style.css
+frontend/src/components/HelloWorld.vue
+frontend/src/assets/
